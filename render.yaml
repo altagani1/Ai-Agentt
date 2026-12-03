@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: paperclip-api
+    runtime: docker
+    plan: 1c-2g
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    disk:
+      name: paperclip-home
+      mountPath: /paperclip
+      sizeGB: 10
+    envVars:
+      - key: PAPERCLIP_HOME
+        value: /paperclip
+      - key: PAPERCLIP_DEPLOYMENT_MODE
+        value: authenticated
+      - key: PAPERCLIP_DEPLOYMENT_EXPOSURE
+        value: public
+      - key: PAPERCLIP_PUBLIC_URL
+        sync: false
+      - key: PAPERCLIP_API_URL
+        value: https://paperclip-api.onrender.com
+      - key: PAPERCLIP_ALLOWED_HOSTNAMES
+        value: paperclip-api.onrender.com
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_MIGRATION_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: PAPERCLIP_TOOL_ACTION_SIGNING_SECRET
+        generateValue: true
+      - key: PAPERCLIP_SECRETS_MASTER_KEY
+        generateValue: true
